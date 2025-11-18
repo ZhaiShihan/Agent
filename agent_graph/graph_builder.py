@@ -1,4 +1,7 @@
-from gradio.monitoring_dashboard import process_time
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# from gradio.monitoring_dashboard import process_time
 from langgraph.graph import StateGraph
 from agent_graph.state_schema import AgentState, get_init_agent_state
 from agent_graph.nodes.perception.detect import detect_node
@@ -68,7 +71,8 @@ def build_agent_graph():
 
 def test_case1():
     # 构造初始状态
-    image_path = "D:\\User\\zhangruipeng\\PycharmProjects\\PBAgent\\data\\test1.jpg"
+    # image_path = "D:\\User\\zhangruipeng\\PycharmProjects\\PBAgent\\data\\test1.jpg"
+    image_path = "data/test1.jpg"
     user_text = "请问这张照片是在哪里拍摄的？"
     state: AgentState = get_init_agent_state(user_text, image_path)
 
