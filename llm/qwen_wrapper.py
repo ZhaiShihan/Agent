@@ -1,8 +1,8 @@
-import dashscope        # 阿里云官方 SDK，封装请求千问接口的 HTTP 细节
-from typing import List        # 数据类型，列表
+import dashscope        # Alibaba Cloud official SDK, encapsulating HTTP details for requesting Qwen API
+from typing import List        # Data type, List
 
 class QwenWrapper:
-    def __init__(self):          # 初始化千问接口，设置 API 密钥，Base URL，模型和请求头
+    def __init__(self):          # Initialize Qwen interface, set API key, Base URL, model, and headers
         self.api_key = "sk-bcabe4992cb94e8f896126cef8ee8dea"
         self.base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1/"
         self.model = "qwen2.5-72b-instruct"
@@ -11,46 +11,45 @@ class QwenWrapper:
             "Content-Type": "application/json"
         }
 
-    def chat(self, messages: List, temperature: float = 0.7) -> str:   # 传入消息列表和温度，调用千问接口生成回复
+    def chat(self, messages: List, temperature: float = 0.7) -> str:   # Pass message list and temperature, call Qwen API to generate response
         """
-        调用 Qwen 接口生成回复。
+        Call Qwen interface to generate response.
 
-        messages: List of dicts, e.g. [{"role": "user", "content": "你是谁？"}]
-        消息是列表, 每个元素是一个字典, 字典包含 role(角色) 和 content(内容) 两个键
+        messages: List of dicts, e.g. [{"role": "user", "content": "Who are you?"}]
+        The message is a list, where each element is a dictionary containing two keys: role and content.
         """
-        try:                                # 调用千问接口生成回复，如果失败则返回错误信息
-            resp = dashscope.Generation.call(         # 调用千问接口
-                api_key=self.api_key,                 # API 密钥
-                model=self.model,                     # 模型
-                messages=messages,                    # 消息列表
-                result_format="message",              # 结果格式
-                temperature=temperature,              # 温度
-                top_p = 0.8                           # 上采样
+        try:                                # Call Qwen API to generate response, return error message if failed
+            resp = dashscope.Generation.call(         # Call Qwen API
+                api_key=self.api_key,                 # API Key
+                model=self.model,                     # Model
+                messages=messages,                    # List of messages
+                result_format="message",              # Result format
+                temperature=temperature,              # Temperature
+                top_p = 0.8                           # Top P sampling
             )
             if (
-                    hasattr(resp, "output")           # 如果 rest 有 output 属性
-                    and "choices" in resp.output      # 并且 output 的 choices 键存在
-                    and resp.output["choices"]        # 并且 choices 键的值不为空
+                    hasattr(resp, "output")           # If resp has output attribute
+                    and "choices" in resp.output      # And choices key exists in output
+                    and resp.output["choices"]        # And the value of choices is not empty
             ):
-                return resp.output["choices"][0]["message"]["content"]    # 返回回复内容
+                return resp.output["choices"][0]["message"]["content"]    # Return response content
             else:
-                return "【无有效回复】"                                    # 否则返回“无有效回复”
+                return "[No valid response]"                                    # Otherwise return "[No valid response]"
         except Exception as e:
-            return f"【调用异常】{str(e)}"           # 如果调用千问失败，则返回调用异常和错误信息
+            return f"[Call Exception] {str(e)}"           # If calling Qwen fails, return call exception and error message
 
 
-if __name__ == '__main__':           # 测试千问接口，传入消息列表，打印回复内容
+if __name__ == '__main__':           # Test Qwen interface, pass message list, print response content
     qwen = QwenWrapper()
     messages = [
         {'role': 'system', 'content': 'You are a helpful assistant.'},
-        {'role': 'user', 'content': '你是谁？'}
+        {'role': 'user', 'content': 'Who are you?'}
     ]
     response = qwen.chat(messages)
     print(response)
 
 """
-示例输出:
+Example output:
 
-我是Qwen, 由阿里云研发的超大规模语言模型。我能够生成各种类型的文本, 如文章、故事、诗歌、故事等, 并能根据不同的场景和需求进
-行调整和优化。此外, 我还具备代码写作能力, 可以协助解决编程问题。如果你有任何问题或需要帮助, 欢迎随时向我提问！
+I am Qwen, a large-scale language model developed by Alibaba Cloud. I can generate various types of text, such as articles, stories, poems, etc., and can adjust and optimize according to different scenarios and needs. In addition, I also have coding capabilities and can help solve programming problems. If you have any questions or need help, feel free to ask me at any time!
 """
